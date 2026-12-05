@@ -13,87 +13,86 @@ Menu(name);
 
 void Menu(string name)
 {
-    Console.WriteLine("-------------------------------------");
-    Console.WriteLine(@$"What game would you like to play today? Choose from the options below:
-  A - Addition
-  S - Subtraction
-  M - Multiplication
-  D - Division
-  R - Options random
-  G - Show Results
-  Q - Quit the game");
-    Console.WriteLine("-------------------------------------");
-    var gameSelected = Console.ReadLine()?.Trim().ToLower();
-
-    Console.WriteLine($"Hello {name}. It's {data}. This is your math's game. That's you're working on improving yourself.");
-
-    if (!string.IsNullOrWhiteSpace(gameSelected))
+    while (true)
     {
-        if (gameSelected == "a" 
-            || gameSelected == "s"
-            || gameSelected == "m"
-            || gameSelected == "d")
+        Console.WriteLine($"Hello {name}. It's {data}. This is your math's game. That's you're working on improving yourself.");
+        Console.WriteLine("-------------------------------------");
+        Console.WriteLine(@$"What game would you like to play today? Choose from the options below:
+       A - Addition
+       S - Subtraction
+       M - Multiplication
+       D - Division
+       R - Options random
+       G - Show Results
+       Q - Quit the game");
+        Console.WriteLine("-------------------------------------");
+        var gameSelected = Console.ReadLine()?.Trim().ToLower();
+
+        if (!string.IsNullOrWhiteSpace(gameSelected))
         {
-            LevelDifficulty();
-        }
+            if (gameSelected == "a"
+                || gameSelected == "s"
+                || gameSelected == "m"
+                || gameSelected == "d")
+            {
+                LevelDifficulty();
+            }
 
-        switch (gameSelected)
+            switch (gameSelected)
+            {
+                case "a":
+                    Games("a", level);
+                    break;
+                case "s":
+                    Games("s", level);
+                    break;
+                case "m":
+                    Games("m", level);
+                    break;
+                case "d":
+                    Games("d", level);
+                    break;
+                case "r":
+                    var random = new Random();
+                    int randomGame = random.Next(1, 5);
+                    switch (randomGame)
+                    {
+                        case 1:
+                            Games("a", level);
+                            break;
+                        case 2:
+                            Games("s", level);
+                            break;
+                        case 3:
+                            Games("m", level);
+                            break;
+                        case 4:
+                            Games("d", level);
+                            break;
+                    }
+                    break;
+                case "g":
+                    ShowResults();
+                    break;
+                case "q":
+                    Console.WriteLine("Quit the game selected");
+                    return;
+                    
+                    
+                default:
+                    Console.WriteLine("Invalid selection. Please choose a valid option.");
+                    Console.WriteLine("Press Enter to return to the main menu.");
+                    Console.ReadLine();
+                    break;
+            }
+        }
+        else
         {
-            case "a":
-                Games("a", level);
-                break;
-            case "s":
-                Games("s", level);
-                break;
-            case "m":
-                Games("m", level);
-                break;
-            case "d":
-                Games("d", level);
-                break;
-            case "r":
-                var random = new Random();
-                int randomGame = random.Next(1, 5);
-                switch (randomGame)
-                {
-                    case 1:
-                        Games("a", level);
-                        break;
-                    case 2:
-                        Games("s", level);
-                        break;
-                    case 3:
-                        Games("m", level);
-                        break;
-                    case 4:
-                        Games("d", level);
-                        break;
-                }
-                break;
-            case "g":
-                ShowResults();
-                break;
-            case "q":
-                Console.WriteLine("Quit the game selected");
-                Environment.Exit(1);
-                break;
-            default:
-                Console.WriteLine("Invalid selection. Please choose a valid option.");
-                Console.WriteLine("Press Enter to return to the main menu.");
-                Console.ReadLine();
-                Menu(name);
-                break;
+            Console.WriteLine("Invalid selection. Please choose a valid option.");
+            Console.WriteLine("Press Enter to return to the main menu.");
+            Console.ReadLine();
         }
-
     }
-    else
-    {
-        Console.WriteLine("Invalid selection. Please choose a valid option.");
-        Console.WriteLine("Press Enter to return to the main menu.");
-        Console.ReadLine();
-        Menu(name);
-    }
-
 }
 void Games(string option, int levelDifficulty)
 {   
@@ -134,11 +133,10 @@ void Games(string option, int levelDifficulty)
     string elapsedTime = stopwatch.Elapsed.ToString(@"mm\:ss");
 
     ResultsGames.Add($"{optionGame}: {points} points and {elapsedTime} elapsed time");
-
+    points = 0;
+    stopwatch.Reset();
     Console.WriteLine($"******************Game over! Your final score is: {points} points and {elapsedTime} elapsed time.**********************");
     Console.WriteLine("Press Enter to return to the main menu.");
-    Console.ReadLine();
-    Menu(name);
 }
 int LevelDifficulty()
 {
@@ -234,7 +232,6 @@ void ShowResults()
     }
     Console.WriteLine("Press Enter to return to the main menu.");
     Console.ReadLine();
-    Menu(name);
 }
 void Operations(int levelDifficulty, string operation, Func<int,int,int> calculate)
 {
