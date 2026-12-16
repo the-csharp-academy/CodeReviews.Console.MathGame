@@ -1,7 +1,9 @@
 ﻿
-// adding points in case of correct answer
-int points = 0;
+using MathGame;
+using System.Numerics;
 
-// menu to choose an operator
-Console.WriteLine("Choose an operation: +, -, *, /");
-string operator = Console.ReadLine();
+var gameEngine = new GameEngine();
+gameEngine.run();
+
+
+
