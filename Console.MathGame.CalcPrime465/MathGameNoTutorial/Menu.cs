@@ -28,10 +28,9 @@ Q - Quit");
                     PrintPreviousGames();
                     break;
                 case "q":
-                    Environment.Exit(0);
+                    isGameActive = false;
                     break;
                 default:
-                    isGameActive = false;
                     break;
             }
         } while (isGameActive);
@@ -51,48 +50,89 @@ Q - Quit");
 
     private void ViewGameOptions()
     {
-        Console.Clear();
-        Console.WriteLine(@"Select game type:
+        GameType gameType = GameType.Addition;
+        DifficultyLevel difficulty = DifficultyLevel.Easy;
+        Func<DifficultyLevel, bool> question = gameQuestions.AdditionQuestion;
+
+        bool isValidInput = true;
+        do
+        {
+            Console.Clear();
+            Console.WriteLine(@"Select game type:
 A - Addition
 S - Subtraction
 M - Multiplication
 D - Division
 R - Random");
 
-        var input = Console.ReadLine();
-        Console.Clear();
-        Console.WriteLine(@"Select the difficulty:
+            var input = Console.ReadLine()?.Trim().ToLower();
+
+            switch (input)
+            {
+                case "a":
+                    gameType = GameType.Addition;
+                    question = gameQuestions.AdditionQuestion;
+                    isValidInput = true;
+                    break;
+                case "s":
+                    gameType = GameType.Subtraction;
+                    question = gameQuestions.SubtractionQuestion;
+                    isValidInput = true;
+                    break;
+                case "m":
+                    gameType = GameType.Multiplication;
+                    question = gameQuestions.MultiplicationQuestion;
+                    isValidInput = true;
+                    break;
+                case "d":
+                    gameType = GameType.Division;
+                    question = gameQuestions.DivisionQuestion;
+                    isValidInput = true;
+                    break;
+                case "r":
+                    gameType = GameType.Random;
+                    question = gameQuestions.RandomQuestion;
+                    isValidInput = true;
+                    break;
+                default:
+                    isValidInput = false;
+                    Console.WriteLine("Invalid Input");
+                    Console.ReadKey();
+                    break;
+            }
+        } while (!isValidInput);
+        do
+        {
+            Console.Clear();
+            Console.WriteLine(@"Select the difficulty:
 1 - Easy
 2 - Normal
 3 - Hard");
-        var difficultyInput = Console.ReadLine();
-        var difficulty = (difficultyInput?.Trim().ToLower()) switch
-        {
-            "1" => DifficultyLevel.Easy,
-            "2" => DifficultyLevel.Normal,
-            "3" => DifficultyLevel.Hard,
-            _ => DifficultyLevel.Normal,
-        };
 
-        switch (input?.Trim().ToLower())
-        {
-            case "a":
-                engine.StartGame(gameQuestions.AdditionQuestion, GameType.Addition, difficulty);
-                break;
-            case "s":
-                engine.StartGame(gameQuestions.SubtractionQuestion, GameType.Subtraction, difficulty);
-                break;
-            case "m":
-                engine.StartGame(gameQuestions.MultiplicationQuestion, GameType.Multiplication, difficulty);
-                break;
-            case "d":
-                engine.StartGame(gameQuestions.DivisionQuestion, GameType.Division, difficulty);
-                break;
-            case "r":
-                engine.StartGame(gameQuestions.RandomQuestion, GameType.Random, difficulty, 10);
-                break;
-            default:
-                break;
-        }
+            var input = Console.ReadLine()?.Trim();
+
+            switch (input)
+            {
+                case "1":
+                    difficulty = DifficultyLevel.Easy;
+                    isValidInput = true;
+                    break;
+                case "2":
+                    difficulty = DifficultyLevel.Normal;
+                    isValidInput = true;
+                    break;
+                case "3":
+                    difficulty = DifficultyLevel.Hard;
+                    isValidInput = true;
+                    break;
+                default:
+                    isValidInput = false;
+                    Console.WriteLine("Invalid Input");
+                    Console.ReadKey();
+                    break;
+            }
+        } while (!isValidInput);
+
+        engine.StartGame(question, gameType, difficulty);
     }
 }

@@ -9,33 +9,13 @@ internal class GameQuestions
     internal bool RandomQuestion(DifficultyLevel difficulty)
     {
         int question = random.Next(0, 4);
-        return difficulty switch
+        return question switch
         {
-            DifficultyLevel.Easy => question switch
-            {
-                0 => AdditionQuestion(difficulty),
-                1 => SubtractionQuestion(difficulty),
-                2 => MultiplicationQuestion(difficulty),
-                3 => DivisionQuestion(difficulty),
-                _ => false,
-            },
-            DifficultyLevel.Normal => question switch
-            {
-                0 => AdditionQuestion(difficulty),
-                1 => SubtractionQuestion(difficulty),
-                2 => MultiplicationQuestion(difficulty),
-                3 => DivisionQuestion(difficulty),
-                _ => false,
-            },
-            DifficultyLevel.Hard => question switch
-            {
-                0 => AdditionQuestion(difficulty),
-                1 => SubtractionQuestion(difficulty),
-                2 => MultiplicationQuestion(difficulty),
-                3 => DivisionQuestion(difficulty),
-                _ => false,
-            },
-            _ => false,
+            0 => AdditionQuestion(difficulty),
+            1 => SubtractionQuestion(difficulty),
+            2 => MultiplicationQuestion(difficulty),
+            3 => DivisionQuestion(difficulty),
+            _ => throw new Exception("Question type not found")
         };
     }
     internal bool AdditionQuestion(DifficultyLevel difficulty)
@@ -116,8 +96,8 @@ internal class GameQuestions
             GameType.Multiplication => difficulty switch
             {
                 DifficultyLevel.Easy => (random.Next(1, 6), random.Next(1, 6)),
-                DifficultyLevel.Normal => (random.Next(1, 51), random.Next(1, 11)),
-                DifficultyLevel.Hard => (random.Next(1, 101), random.Next(1, 21)),
+                DifficultyLevel.Normal => (random.Next(1, 11), random.Next(1, 11)),
+                DifficultyLevel.Hard => (random.Next(1, 21), random.Next(1, 21)),
                 _ => (0, 0)
             },
             GameType.Division => difficulty switch
@@ -127,7 +107,7 @@ internal class GameQuestions
                 DifficultyLevel.Hard => (random.Next(1, 101), random.Next(1, 21)),
                 _ => (0, 0)
             },
-            _ => throw new Exception("How did this happen?")
+            _ => throw new Exception("Invalid difficulty type")
         };
     }
 }

@@ -23,10 +23,21 @@ internal class GameEngine
                 Console.WriteLine("Incorrect!");
                 Console.ReadLine();
             }
+
+            if (i == questionCount - 1)
+            {
+                TimeOnly endTime = TimeOnly.FromDateTime(DateTime.Now);
+                TimeSpan totalTime = endTime - startTime;
+
+                Console.Clear();
+                Console.WriteLine($"Score: {score} / {questionCount} points");
+                Console.WriteLine($"Time taken: {totalTime}");
+                Console.ReadKey();
+
+                Games.Add(new() { Date = DateTime.Now, Score = score, Type = gameType, Difficulty = difficulty, TimeTaken = totalTime });
+            }
         }
-        TimeOnly endTime = TimeOnly.FromDateTime(DateTime.Now);
-        TimeSpan totalTime = endTime - startTime;
-        Games.Add(new() { Date = DateTime.Now, Score = score, Type = gameType, Difficulty = difficulty, TimeTaken = totalTime });
+
         score = 0;
     }
 }
