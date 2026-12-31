@@ -10,11 +10,6 @@ public class OutputUI : IOutputUI
         Console.WriteLine("Welcome to the MathGame, pick on operator to play");
     }
 
-    public void DisplayPrompt(string prompt)
-    {
-        Console.WriteLine(prompt);
-    }
-
     public void Level()
     {
         Console.WriteLine("Select the level:");

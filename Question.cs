@@ -34,6 +34,12 @@ public static class Question
         int max = Convert.ToInt32(level);
         int a = Random.Shared.Next(1, max);
         int b = Random.Shared.Next(1, max);
+
+        if (operation == EnumOperation.Division)
+        {
+            a = a * b;
+        }
+
         int result = GenerateOperation(operation, a, b);
 
         return new RQuestion(a, b, operation, result);
